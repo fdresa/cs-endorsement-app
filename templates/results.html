@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Results</h2>
+<p>{{ total }} answers so far.</p>
+{% for result in results %}
+<p>{{ result.label }}: {{ result.count }}</p>
+<div class="bar" style="width: {{ result.count / total * 100 }}%"></div>
+{% endfor %}
+<p><a href="/">Back to the survey</a></p>
+{% endblock %}

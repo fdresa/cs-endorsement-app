@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="/answer" method="post">
+  <fieldset>
+    <legend>{{ question }}</legend>
+    {% for choice in choices %}
+    <label class="choice">
+      <input type="radio" name="choice_id" value="{{ choice.id }}" required>
+      {{ choice.label }}
+    </label>
+    {% endfor %}
+  </fieldset>
+  <label for="grade">Your grade</label>
+  <select id="grade" name="grade" required>
+    <option value="">Pick one</option>
+    {% for row in grades %}
+    <option>{{ row.grade }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Send my answer</button>
+</form>
+<p>This survey does not ask for your name. <a href="/results">See the results</a></p>
+{% endblock %}
