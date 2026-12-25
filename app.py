@@ -93,8 +93,11 @@ def answer_page():
 @app.get("/results")
 def results_page():
     """Count the answers for each choice and show them."""
+    choices = read_choices()
+    if len(choices) == 0:
+        return show("message.html", message="The results could not be read. Check that the Supabase project is not paused.")
     responses = read_table("survey_responses", {"question_id": "eq." + str(QUESTION_ID)})
     total = len(responses)
     if total < SMALLEST_GROUP:
         return show("message.html", message="Results appear after " + str(SMALLEST_GROUP) + " answers.")
-    return show("results.html", results=count_answers(read_choices(), responses), total=total)
+    return show("results.html", results=count_answers(choices, responses), total=total)
